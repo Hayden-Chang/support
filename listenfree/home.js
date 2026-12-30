@@ -244,29 +244,31 @@ let selected=0,speed=1;
 
 // Each highlighted fragment points to the same recording as its player tab.
 function drawPracticeMap(){
-  const words=$('.word-strip'),sentences=$('.sentence-strip');
+  const sentences=$('.sentence-strip');
   const picks=segments.map(button=>Number($('span',button).textContent));
   for(let n=1;n<=30;n++){
     const i=picks.indexOf(n);
-    const card=document.createElement('i');
     const fragment=document.createElement(i<0?'span':'button');
-    if(i>=0){
-      card.className='picked';
-      card.style.setProperty('--order',i);
-      fragment.style.setProperty('--order',i+3);
-      fragment.type='button';
-      fragment.dataset.number=n;
-      fragment.setAttribute('aria-label','听第 '+n+' 句');
-      fragment.setAttribute('aria-controls','listen');
-      fragment.onclick=()=>selectLesson(i);
-    }
     const level=i>=0?17:6+Math.round(Math.sin(n*1.9)*2+Math.cos(n*.7)*2);
     const lines=[.58,1,.74].map((v,k)=>{
       const h=Math.round(level*v);
       return '<path d="M'+(3+k*4.5)+' '+(19-h)+'v'+(2*h)+'"/>';
     });
     fragment.innerHTML='<svg viewBox="0 0 15 38" preserveAspectRatio="none" aria-hidden="true" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">'+lines.join('')+'</svg>';
-    words.append(card);sentences.append(fragment);
+    if(i>=0){
+      fragment.style.setProperty('--order',i);
+      fragment.type='button';
+      fragment.dataset.number=n;
+      fragment.setAttribute('aria-label','听第 '+n+' 句');
+      fragment.setAttribute('aria-controls','listen');
+      const label=document.createElement('span');
+      const playIcon=document.createElement('i');
+      icon(playIcon,'play');
+      label.append(playIcon,n);
+      fragment.append(label);
+      fragment.onclick=()=>selectLesson(i);
+    }
+    sentences.append(fragment);
   }
   return $$('button',sentences);
 }
