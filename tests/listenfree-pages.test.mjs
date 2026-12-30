@@ -47,16 +47,21 @@ test("App Store privacy notice covers live voice processing and leaves audio out
   assert.doesNotMatch(privacy, /\breplay\b/i);
 });
 
-test("Testers can find the separate notice for pre-release builds without changing language", () => {
-  const privacy = page("privacy");
-  assert.ok(privacy.includes('href="privacy-test.html"'));
-  assert.ok(privacy.includes('href="privacy-test.html?lang=en"'));
-  const testNotice = page("privacy-test");
-  assert.match(testNotice, /测试版隐私说明/);
-  assert.match(testNotice, /Privacy Notice for Test Builds/);
-  assert.ok(testNotice.includes('href="privacy-test.html"'));
-  assert.ok(testNotice.includes('href="privacy.html?lang=en"'));
-  assert.match(testNotice, /回放/);
-  assert.match(testNotice, /no default automatic deletion/);
-  for (const [, id] of testNotice.matchAll(/href="#([^"]+)"/g)) assert.ok(testNotice.includes('id="' + id + '"'));
+test("Public links only lead to the App Store privacy policy", () => {
+  for (const name of ["home", "index", "terms", "privacy"]) {
+    const doc = page(name);
+    assert.doesNotMatch(doc, /privacy-test\.html|测试版隐私说明|privacy notice for test builds/i, name);
+    if (name !== "privacy") assert.match(doc, /href="privacy\.html"/, name);
+  }
+  const section = page("privacy").match(/<section id="s6">([\s\S]*?)<\/section>/)[1];
+  assert.match(section, />故障诊断<\/span>/);
+  assert.match(section, />Diagnostics<\/span>/);
+});
+
+test("Retired privacy URL has no second policy and offers both language links", () => {
+  const old = page("privacy-test");
+  assert.doesNotMatch(old, /<section|回放|练习录音|replay|microphone recording/i);
+  assert.match(old, /location\.replace\(/);
+  assert.match(old, /href="privacy\.html"/);
+  assert.match(old, /href="privacy\.html\?lang=en"/);
 });
