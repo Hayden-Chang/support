@@ -222,7 +222,6 @@ footer {padding:60px 0 32px}
 .story strong {color:var(--ink)}
 .footer-grid {display:grid;grid-template-columns:40% 21% 22% 17%;border-block:1px solid var(--line);padding:50px 0}
 .footer-grid>div {display:flex;flex-direction:column;align-items:flex-start}
-.footer-grid .identity p {margin-top:13px;color:var(--blue);font-weight:580}
 .footer-grid h3 {margin-bottom:14px;font-size:16px}
 .footer-grid a:not(.brand),.footer-grid button,.legal {font-size:15px;color:var(--muted)}
 .footer-grid a:not(.brand),.footer-grid button {min-height:39px;display:flex;align-items:center}
@@ -311,7 +310,6 @@ dialog::backdrop {background:#0d1d424a;backdrop-filter:blur(5px)}
   .pack-meta {font-size:13px}
   .pack h3 i {display:none}
   .footer-grid {grid-template-columns:34% 25% 23% 18%}
-  .identity p {max-width:180px}
 }
 /* One-handed layout */
 @media(max-width:767px){
@@ -525,31 +523,31 @@ dialog::backdrop {background:#0d1d424a;backdrop-filter:blur(5px)}
 #practice-heading{font-size:clamp(44px,4.8vw,68px);line-height:1.23;margin-bottom:18px}
 #practice-heading+p{font-size:clamp(17px,1.42vw,21px);line-height:1.6}
 .practice-map,.practice-cues{max-width:468px}
-.practice-map{margin-top:32px}
-.map-summary{display:flex;justify-content:space-between;align-items:baseline;gap:6px;color:var(--muted);font-size:clamp(14px,1.1vw,16px)}
-.map-summary strong{font-size:1.08em;color:var(--ink);font-weight:620}
-.map-summary b{color:var(--blue);font-weight:680}
-.word-strip,.sentence-strip{display:grid;grid-template-columns:repeat(30,1fr);align-items:center;position:relative;color:#dce4f2}
-.word-strip{height:35px;margin:6px 0 15px}
-.word-strip i{height:20px;margin-inline:10%;border-radius:2px;background:currentColor;position:relative}
-.word-strip i:after{content:"";position:absolute;left:20%;right:20%;top:35%;height:1.5px;background:white;box-shadow:0 4px white;opacity:.8}
-.word-strip .picked{color:var(--blue);transform:translateY(-4px)}
-.sentence-strip{height:62px;padding-bottom:20px;margin-top:6px;color:#ccd7e9}
-.sentence-strip svg{display:block;width:100%;height:36px;overflow:visible}
-.sentence-strip button{position:relative;min-width:0;height:42px;color:var(--blue);border-radius:4px;text-align:center}
-.sentence-strip button:before{content:"";position:absolute;inset:0 0 -20px 50%;width:44px;transform:translateX(-50%)}
-.sentence-strip button:after{content:attr(data-number);position:absolute;top:100%;left:50%;transform:translateX(-50%);font:600 12px/19px system-ui;min-width:25px;border-radius:12px;transition:color .2s,background .2s}
-.sentence-strip button[aria-pressed=true]:after,.sentence-strip button:hover:after{background:var(--blue);color:white}
-.sentence-strip button:hover svg,.sentence-strip button:focus-visible svg{transform:scaleY(1.15)}
-.sentence-strip button.playing path{transform-origin:center;animation:practice-sound .48s ease-in-out infinite alternate}
-.sentence-strip button.playing path:nth-child(2){animation-delay:-.38s}
-.sentence-strip button.playing path:nth-child(3){animation-delay:-.2s}
+.practice-map{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.practice-map h3{display:flex;align-items:center;gap:9px;margin:0 0 6px;font-size:clamp(18px,1.48vw,22px);line-height:1.45;font-weight:660}
+.practice-map h3 i{color:var(--blue);font-size:1.08em}
+.practice-map p{color:var(--muted);font-size:clamp(15px,1.24vw,18px);text-wrap:pretty}
+.practice-map p strong{white-space:nowrap}
+.sentence-strip{display:grid;grid-template-columns:repeat(30,1fr);align-items:center;margin-top:12px;padding-bottom:28px;color:#ccd7e9}
+.sentence-strip>*>svg{display:block;width:100%;height:36px;overflow:visible}
+.sentence-strip button{position:relative;min-width:0;height:44px;color:var(--blue);border-radius:4px}
+.sentence-strip button:before{content:"";position:absolute;inset:0 0 -28px 50%;width:56px;transform:translateX(-50%)}
+.sentence-strip button span{display:flex;align-items:center;justify-content:center;gap:3px;position:absolute;left:50%;top:calc(100% + 4px);transform:translateX(-50%);width:48px;border-radius:12px;font:600 13px/24px system-ui;font-variant-numeric:tabular-nums;transition:color .2s,background .2s}
+.sentence-strip button i{font-size:11px}
+.sentence-strip button[aria-pressed=true] span{background:var(--blue);color:white}
+.sentence-strip button:focus-visible span{outline:2px solid var(--blue);outline-offset:2px}
+@media(hover:hover){
+  .sentence-strip button[aria-pressed=false]:hover span{background:#ecf3ff}
+  .sentence-strip button:hover>svg{transform:scaleY(1.15)}
+}
 @keyframes practice-sound{to{transform:scaleY(.42)}}
 @media(prefers-reduced-motion:no-preference){
-  .practice-map .picked,.sentence-strip button,.sentence-strip svg{transition:color .4s,transform .45s var(--motion)}
-  .practice-map.waiting .picked{color:inherit;transform:translateY(0)}
+  .sentence-strip button,.sentence-strip button>svg{transition:color .4s,transform .45s var(--motion)}
   .practice-map.waiting .sentence-strip button{color:inherit;transform:scaleY(.6)}
-  .practice-map:not(.waiting) .picked,.practice-map:not(.waiting) .sentence-strip button{transition-delay:calc(70ms * var(--order))}
+  .practice-map:not(.waiting) .sentence-strip button{transition-delay:calc(70ms * var(--order))}
+  .sentence-strip button.playing>svg path{transform-origin:center;animation:practice-sound .48s ease-in-out infinite alternate}
+  .sentence-strip button.playing>svg path:nth-child(2){animation-delay:-.38s}
+  .sentence-strip button.playing>svg path:nth-child(3){animation-delay:-.2s}
 }
 .practice-cues,.practice-cues>div,.practice-cues button{display:flex;align-items:center}
 .practice-cues{justify-content:space-between;gap:8px;margin-top:20px;color:var(--muted);font-size:clamp(14px,1.12vw,16px);white-space:nowrap}
@@ -844,9 +842,8 @@ dialog::backdrop {background:#0d1d424a;backdrop-filter:blur(5px)}
   #practice-heading{font-size:min(9.1vw,46px);margin-bottom:14px}
   #practice-heading+p{font-size:clamp(15px,4.35vw,17px)}
   .practice-map,.practice-cues{max-width:none}
-  .practice-map{margin-top:22px}
-  .word-strip{height:26px;margin-bottom:10px}
-  .word-strip i{height:17px}
+  .practice-map{margin-top:18px;padding-top:17px}
+  .sentence-strip{margin-top:8px}
   .practice-cues{margin-top:14px}
   .prose h2,.section h2,.returning h2{font-size:clamp(26px,7.55vw,37px);line-height:1.39;margin-bottom:14px}
   .intro .folio:not(.eyebrow),.folio{font-size:14px;margin-bottom:12px;gap:10px}

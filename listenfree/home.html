@@ -15,9 +15,9 @@
   <title>随声听 · 全语音控制，边走边练听力</title>
   <link rel="icon" href="assets/app.png">
   <link rel="preload" href="assets/serif.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="home.css?v=6913496fa5">
   <link rel="preload" as="image" href="assets/walk.png">
-  <script type="module" src="home.js"></script>
+  <script type="module" src="home.js?v=36c42f4ba8"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip">跳到主要内容</a>
@@ -91,12 +91,11 @@
       <div class="prose">
         <p class="folio"><b>01</b> 分段精听</p>
         <h2 id="practice-heading">像背单词一样<br class="wide">练听力</h2>
-        <p>随声听把对话逐句拆开，不用从头重听。</p>
+        <p>比如，30 个单词里有 3 个没记住，<br>你会把它们挑出来，多背几遍。</p>
         <div class="practice-map" data-appear>
-          <div class="map-summary"><strong>背 30 个单词</strong><span>没记住的 <b>3 个</b>，多背几遍</span></div>
-          <div class="word-strip" aria-hidden="true"></div>
-          <div class="map-summary"><strong>听 30 句话</strong><span>没听懂的 <b>3 句</b>，单独练</span></div>
-          <div class="sentence-strip" role="group" aria-label="选一句没听懂的，单独播放"></div>
+          <h3><i data-icon="headphones"></i>随声听把对话逐句拆开</h3>
+          <p>30 句里有 3 句没听懂？<strong>就单独练这 3 句。</strong></p>
+          <div class="sentence-strip" role="group" aria-label="30 句对话示例，选一句单独听"></div>
         </div>
         <div class="practice-cues" role="group" aria-label="戴上耳机，试听语音口令">
           <div><span>没听清<span>就说</span></span><button type="button" data-cue="again" aria-controls="listen"><i data-icon="play"></i>再说一遍</button></div>
@@ -364,7 +363,7 @@
     <p class="story">以前只能问老师的<span>「再说一遍」</span><span>「慢一点」</span><span>「刚才那个词是什么意思」，</span><strong>现在，都可以直接说出来。</strong></p>
     <button id="why" class="link open-story" data-open="pages"><i data-icon="books"></i>为什么做随声听<i data-icon="arrow"></i></button>
     <div class="footer-grid">
-      <div class="identity"><a class="brand" href="#top"><img src="assets/app.png" width="36" height="36" loading="lazy" alt="">随声听</a><p>有些句子，多听一遍就不一样。</p></div>
+      <div class="identity"><a class="brand" href="#top"><img src="assets/app.png" width="36" height="36" loading="lazy" alt="">随声听</a></div>
       <div><h3>练听力</h3><a href="#voice">全语音控制</a><a href="#listen">先听一句</a><a href="#inside">App 操作演示</a><a href="#packs">听力包</a><a href="https://api.keeline.xyz/listenfree/decks/help">导入自己的听力包</a></div>
       <div><h3>获取与支持</h3><button data-open="install" data-device>iPhone 公测</button><a href="#help">常见问题</a><a href="./#contact">联系支持</a><a href="./?lang=en" lang="en">English support</a><a href="https://api.keeline.xyz/listenfree/decks/hidden">管理屏蔽</a></div>
       <div><h3>说明</h3><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="#microphone">语音和麦克风</a><button data-open="account">账号与数据</button></div>
