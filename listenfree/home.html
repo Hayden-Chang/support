@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fbf6ee">
+  <meta name="description" content="戴上耳机，把手机放进口袋。随声听支持全语音控制，重听、慢放、问 AI，一句一句练英语听力。">
+  <link rel="canonical" href="https://hayden-chang.github.io/support/listenfree/home.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="随声听 · 全语音控制，边走边练听力">
+  <meta property="og:description" content="戴上耳机，把手机放进口袋。没听清就说「再听一遍」，没听懂就问 AI。">
+  <meta property="og:url" content="https://hayden-chang.github.io/support/listenfree/home.html">
+  <meta property="og:image" content="https://hayden-chang.github.io/support/listenfree/assets/walk.png">
+  <title>随声听 · 全语音控制，边走边练听力</title>
+  <link rel="icon" href="assets/app.png">
+  <link rel="preload" href="assets/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <link rel="preload" as="image" href="assets/walk.png">
+  <script type="module" src="home.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">跳到主要内容</a>
+<header class="header">
+  <div class="nav">
+    <a href="#top" class="brand"><img src="assets/app.png" width="38" height="38" alt="">随声听</a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#voice">全语音控制</a><a href="#practice">逐句精听</a><a href="#ask">问 AI</a><a href="#review">间隔复习</a><a href="#packs">听力包</a><a href="#help">帮助</a>
+    </nav>
+    <div class="nav-right">
+
+      <button class="primary compact" data-open="install"><i data-icon="apple"></i><span data-device>iPhone 公测</span></button>
+      <button class="menu-trigger" data-open="mobile" aria-haspopup="dialog" aria-label="菜单" aria-controls="mobile"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+<dialog class="mobile-menu" id="mobile" aria-label="网站导航">
+  <div class="menu-header"><a href="#top" class="brand"><img src="assets/app.png" width="34" height="34" alt="">随声听</a><button data-close aria-label="关闭菜单"><i data-icon="close"></i></button></div>
+  <nav aria-label="手机导航">
+    <a href="#voice">全语音控制</a><a href="#practice">逐句精听</a><a href="#ask">问 AI</a><a href="#review">间隔复习</a><a href="#inside">App 操作演示</a><a href="#packs">听力包</a>
+    <a href="https://api.keeline.xyz/listenfree/decks/help">导入帮助</a><a href="#help">帮助与联系</a><a lang="en" href="./?lang=en">English support</a>
+  </nav>
+</dialog>
+
+<main id="main">
+  <section class="walk" id="voice" aria-labelledby="headline">
+    <div class="cover">
+      <div class="wrap cover-copy">
+        <p class="kicker"><i data-icon="wave"></i>随声听<span></span>英语精听 App</p>
+        <h1 id="headline"><em>全语音控制<svg viewBox="0 0 352 23" aria-hidden="true"><path d="M4 16Q95 2 203 6T348 15Q243 5 157 10Q66 12 4 16" /><path d="M70 20Q141 8 280 14"/></svg></em>，<br>边走边练听力。</h1>
+        <div class="demo-slot">
+          <p class="cover-note">戴上耳机，把手机放进口袋。<br>没听清就说「再听一遍」，没听懂就问 AI。</p>
+          <div class="hero-controls">
+            <button id="demo-start" class="primary large" aria-controls="demo-panel"><i data-icon="play"></i><span>听语音演示</span><small>26 秒</small></button>
+          </div>
+          <aside id="demo-panel" aria-label="散步时的语音演示" hidden>
+            <div class="cue-text" aria-live="polite" aria-atomic="true"><small id="who"></small><strong id="line"></strong></div>
+            <div class="cue-buttons">
+              <button id="cue-prev" aria-label="上一个片段"><i data-icon="prev"></i></button>
+              <button id="cue-play" aria-label="暂停演示"><i data-icon="pause"></i></button>
+              <button id="cue-next" aria-label="下一个片段"><i data-icon="next"></i></button>
+            </div>
+            <div class="cue-time"><input id="timeline" type="range" aria-label="语音演示进度" value="0" min="0" max="25.6994" step="0.05"><small id="cue-time"></small></div>
+            <button id="cue-close" aria-label="关闭语音演示"><i data-icon="close"></i></button>
+          </aside>
+        </div>
+      </div>
+      <div class="cover-art" role="group" aria-label="选择一句口令，听听随声听怎么回应">
+        <img class="morning" src="assets/walk.png" width="1881" height="836" alt="戴蓝色耳机的女孩迎着海风散步，手机留在口袋里" fetchpriority="high">
+        <div class="bubble-rail">
+          <button class="bubble" data-chunk="1" aria-label="试听口令，再听一遍"><span class="air"><i data-icon="wave"></i>再听一遍</span></button>
+          <button class="bubble" data-chunk="3" aria-label="试听口令，慢一点"><span class="air"><i data-icon="wave"></i>慢一点</span></button>
+          <button class="bubble" data-chunk="5" aria-label="试听提问，最后三个单词是什么意思？"><span class="air"><i data-icon="wave"></i><span>最后三个单词<br class="tight">是什么意思？</span></span></button>
+          <button class="bubble" data-chunk="9" aria-label="试听口令，下一句"><span class="air"><i data-icon="wave"></i>下一句</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="walk-bar">
+      <div class="wrap">
+        <a href="#inside" id="see-app"><i data-icon="play"></i>看 App 里的语音操作</a>
+        <button data-open="commands"><i data-icon="mic"></i>还能怎么说？</button>
+        <a href="#ask"><i data-icon="spark"></i>听 AI 怎么讲解</a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="story-section section" id="practice" aria-labelledby="practice-heading">
+    <div class="wrap spread">
+      <div class="prose">
+        <p class="folio"><b>01</b> 分段精听</p>
+        <h2 id="practice-heading">像背单词一样<br class="wide">练听力</h2>
+        <p>随声听把对话逐句拆开，不用从头重听。</p>
+        <div class="practice-map" data-appear>
+          <div class="map-summary"><strong>背 30 个单词</strong><span>没记住的 <b>3 个</b>，多背几遍</span></div>
+          <div class="word-strip" aria-hidden="true"></div>
+          <div class="map-summary"><strong>听 30 句话</strong><span>没听懂的 <b>3 句</b>，单独练</span></div>
+          <div class="sentence-strip" role="group" aria-label="选一句没听懂的，单独播放"></div>
+        </div>
+        <div class="practice-cues" role="group" aria-label="戴上耳机，试听语音口令">
+          <div><span>没听清<span>就说</span></span><button type="button" data-cue="again" aria-controls="listen"><i data-icon="play"></i>再说一遍</button></div>
+          <div><span>听懂了<span>就说</span></span><button type="button" data-cue="next" aria-controls="listen"><i data-icon="play"></i>下一句</button></div>
+        </div>
+      </div>
+      <div id="listen" class="record" data-appear role="region" aria-label="逐句试听">
+        <div class="record-top"><span><i data-icon="headphones"></i>戴上耳机 <b>试试这 3 句</b></span><button id="reveal" aria-pressed="false" aria-controls="sentence"><i data-icon="eye"></i><span>显示原文</span></button></div>
+        <div class="segments" role="group" aria-label="选一句播放">
+          <button type="button" aria-pressed="true"><i data-icon="play"></i>第 <span>5</span> 句</button>
+          <button type="button" aria-pressed="false"><i data-icon="play"></i>第 <span>16</span> 句</button>
+          <button type="button" aria-pressed="false"><i data-icon="play"></i>第 <span>26</span> 句</button>
+        </div>
+        <div class="track-content" id="sentence" aria-live="polite">
+          <div class="waveform" id="listen-wave" aria-hidden="true"></div>
+          <p id="transcript" lang="en" hidden></p>
+          <p id="meaning" hidden></p>
+          <div id="spoken-cue" hidden aria-hidden="true"><div class="speaker"><img src="assets/learner.png" alt="" width="2560" height="320" fetchpriority="low"></div><strong></strong></div>
+        </div>
+        <div id="lesson-progress" aria-hidden="true"></div>
+        <div class="clock"><span id="elapsed">0.00</span><span id="playstate" role="status">原速</span><span id="duration">2.10 秒</span></div>
+        <div class="deck-controls">
+          <button id="slow" aria-pressed="false"><i data-icon="speed"></i><span>慢一点</span></button>
+          <button class="play-circle" id="master" aria-label="播放原声"><i data-icon="play"></i></button>
+          <button id="next"><i data-icon="next"></i><span>下一句</span></button>
+        </div>
+        <div class="record-base">
+          <button id="normal"><i data-icon="repeat"></i><span>再说一遍</span></button>
+          <button id="explain"><i data-icon="wave"></i><span>听最后三个词</span></button>
+        </div>
+        <p class="track-error" id="hero-error" role="status" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask section" id="ask" aria-labelledby="ask-title">
+    <div class="wrap spread">
+      <div class="prose">
+        <p class="folio"><b>02</b> 边听边问 AI</p>
+        <h2 id="ask-title">没听懂就直接问</h2>
+        <p>没听懂的单词，不知道怎么去描述，<span>可以直接这样问：</span></p>
+        <div class="prompts" role="group" aria-label="选一个问题，听示例回答">
+          <button data-reply="after" aria-pressed="true">but 后面是什么？<i data-icon="arrow"></i></button>
+          <button data-reply="middle" aria-pressed="false">something 什么什么 up？<i data-icon="arrow"></i></button>
+          <button data-reply="meaning" aria-pressed="false">最后三个词是什么意思？<i data-icon="arrow"></i></button>
+          <button data-reply="clause" aria-pressed="false">后半句解释一下。<i data-icon="arrow"></i></button>
+        </div>
+      </div>
+      <article class="note" data-appear>
+        <header><span><i data-icon="wave"></i>这一句</span><button id="replay-line" class="link"><i data-icon="play"></i><span>再听原句</span></button></header>
+        <p class="quote" lang="en">I was going to call you, <span id="clause">but <button id="phrase" aria-label="单独听 something came up">something came up.</button></span></p>
+        <div class="note-answer" aria-live="polite">
+          <h3><i data-icon="spark"></i>随声听 <span>· 讲解示例</span></h3>
+          <p id="reply">but 后面是三个词，something、came、up。连起来读就是 something came up。</p>
+        </div>
+        <button id="read-answer" class="listen-answer"><i data-icon="play"></i><span>听讲解</span></button>
+      </article>
+    </div>
+  </section>
+
+  <section class="split section" id="split" data-nav="practice" aria-labelledby="split-heading">
+    <div class="wrap">
+      <div class="intro">
+        <p class="folio"><b>03</b> 逐句练习</p>
+        <h2 id="split-heading">每句话需要练习的次数<br class="tight">都不一样。</h2>
+        <p>听懂了就接着听下一句。<br class="tight">没听清的，可以多听几遍，也可以放慢听。</p>
+      </div>
+      <div class="thirty" data-appear>
+        <div class="split-key"><span>以一段 30 句的对话为例</span><span>试听语音口令</span></div>
+        <ul class="sample-bands" aria-label="30 句对话的练习示例">
+          <li class="band" data-command="next">
+            <strong><b>20</b> 句</strong><span>听一遍就懂了</span>
+            <span class="kind-bars" aria-hidden="true"></span>
+            <button type="button"><i data-icon="play"></i>下一句</button>
+          </li>
+          <li class="band" data-command="repeat">
+            <strong><b>7</b> 句</strong><span>多听两三遍才懂</span>
+            <span class="kind-bars" aria-hidden="true"></span>
+            <button type="button"><i data-icon="play"></i>再听一遍</button>
+          </li>
+          <li class="band" data-command="slow">
+            <strong><b>3</b> 句</strong><span>听了几遍也没听清</span>
+            <span class="kind-bars" aria-hidden="true"></span>
+            <button type="button"><i data-icon="play"></i>慢一点</button>
+          </li>
+        </ul>
+      </div>
+      <div class="split-links">
+        <a class="link" href="#listen">自己练一句<i data-icon="arrow"></i></a>
+        <a class="link" href="#film">看 App 里的语音操作<i data-icon="arrow"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="review" class="section revision" aria-labelledby="review-heading">
+    <div class="wrap spread">
+      <div class="prose">
+        <p class="folio"><b>04</b> 艾宾浩斯间隔复习</p>
+        <h2 id="review-heading">越难听懂的句子，<br>越早复习。</h2>
+        <p>不用自己打分。随声听根据练习次数自动分级，安排每句话的复习时间。</p>
+        <p>新句子听一遍就懂，<strong>4 天后</strong>复习。<br>说「再听一遍」，就提前到 <strong>10 分钟后</strong>。</p>
+        <button class="link" data-open="schedule-info">哪些操作会计入练习次数？<i data-icon="chevron"></i></button>
+      </div>
+      <div class="revision-table" data-appear>
+        <h3>新句子的首次复习时间 <i data-icon="repeat"></i></h3>
+        <table aria-label="新卡有效练习次数与首次复习间隔">
+          <thead><tr><th>有效次数</th><th>自动评级</th><th>下次复习</th></tr></thead>
+          <tbody>
+            <tr><td><button aria-pressed="false">1 次</button></td><td>简单</td><td>4 天后</td></tr>
+            <tr class="chosen"><td><button aria-pressed="true">2 次</button></td><td>良好</td><td>10 分钟后</td></tr>
+            <tr><td><button aria-pressed="false">3 次</button></td><td>困难</td><td>约 6 分钟后</td></tr>
+            <tr><td><button aria-pressed="false">4 次及以上</button></td><td>重来</td><td>1 分钟后</td></tr>
+          </tbody>
+        </table>
+        <p class="example-line" aria-live="polite"><i data-icon="wave"></i><span id="grade-story"><span>第二遍才听懂。</span><span>10 分钟后复习。</span></span></p>
+        <p class="note-small">主动慢放、翻译和提问也会计次。后续间隔会根据掌握情况调整，实际播放顺序受当天任务影响。</p>
+      </div>
+    </div>
+  </section>
+  <section class="returning" id="again-today" aria-labelledby="recall-heading">
+    <div class="wrap">
+      <p><i data-icon="headphones"></i>回到开头那一句</p>
+      <h2 id="recall-heading">他为什么没打电话？</h2>
+      <button id="recall" class="primary"><i data-icon="play"></i><span>原速听一遍</span></button>
+      <div id="test-question" hidden>
+        <div class="quiz-choices" role="group" aria-labelledby="recall-heading">
+          <button aria-pressed="false">他忘记了</button><button aria-pressed="false">他临时有事</button><button aria-pressed="false">他打错了号码</button>
+        </div>
+        <div id="test-result" role="status">
+          <button type="button" id="recall-phrase" hidden><i data-icon="play"></i><span>再听听 but 后面那三个词</span></button>
+          <strong hidden>听出来了！Something came up，他临时有事。</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="inside" class="inside">
+    <div class="wrap inside-switch" role="group" aria-label="选择 App 演示">
+      <button data-feature="film" aria-pressed="true">语音控制</button>
+      <button data-feature="steps" aria-pressed="false">手动精听</button>
+      <button data-feature="modes" aria-pressed="false">练习模式</button>
+    </div>
+<section id="film" class="voice section" aria-labelledby="voice-heading">
+    <div class="wrap voice-grid">
+      <div class="voice-intro">
+        <p class="folio"><b>05</b> 全程语音操作演示</p>
+        <h2 id="voice-heading">想听原声就说「播放」</h2>
+        <p id="voice-detail">先听一遍，留意最后两个词。</p>
+      </div>
+      <div class="theater" data-appear>
+        <div class="stage" id="stage">
+          <div class="rings" aria-hidden="true"></div>
+          <div class="phone">
+            <video id="guide" playsinline preload="metadata" poster="assets/screens/play.png" aria-label="随声听语音教学操作演示" aria-describedby="voice-source">
+              <source src="assets/guide.mp4" type="video/mp4">
+              <track kind="captions" label="简体中文" srclang="zh" src="assets/guide.vtt" default>
+            </video>
+          </div>
+          <button class="poster-play" id="film-start"><i data-icon="play"></i><span>听一段操作演示</span></button>
+          <div class="film-caption" id="caption" hidden></div>
+          <div class="media-bar">
+            <button id="film-toggle" aria-label="播放演示"><i data-icon="play"></i></button>
+            <input type="range" id="film-time" value="0" min="0" max="27.25" step="0.05" aria-label="演示进度">
+            <span id="film-clock">0:00 / 0:27</span>
+            <button id="sound" aria-label="静音"><i data-icon="sound"></i></button>
+            <button id="cc" aria-label="字幕" aria-pressed="true"><i data-icon="cc"></i></button>
+            <button id="fullscreen" aria-label="全屏播放"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+        <div class="source-line"><span id="voice-source">App 教学演示 · 原生截图与录音</span><button data-open="script">看文字版</button></div>
+      </div>
+      <div class="voice-actions">
+        <div class="chapters" role="group" aria-label="选择口令并播放演示">
+          <button data-chapter="0" aria-pressed="true"><i data-icon="play"></i><strong>播放</strong><span>00:00</span></button>
+          <button data-chapter="3" data-heading="没听清就说「慢一点」" data-detail="随声听会把刚才那句话慢放一遍。" aria-pressed="false"><i data-icon="wave"></i><strong>慢一点</strong><span>00:03</span></button>
+          <button data-chapter="9.25" data-heading="没听懂就直接问" data-detail="试试说「解释最后两个词」。" aria-pressed="false"><i data-icon="spark"></i><strong>解释最后两个词</strong><span>00:09</span></button>
+          <button data-chapter="22.25" data-heading="听懂了就说「下一句」" data-detail="接着听，会议取消后他做了什么？" aria-pressed="false"><i data-icon="next"></i><strong>下一句</strong><span>00:22</span></button>
+        </div>
+        <button class="link light" data-open="commands">查看更多语音口令<i data-icon="arrow"></i></button>
+        <details class="disclosure"><summary>怎样停止收音？</summary><div><p>在练习页断开语音控制，或退出练习。</p></div></details>
+      </div>
+    </div>
+  </section>
+  <section class="steps section" id="steps" hidden aria-labelledby="step-heading">
+    <div class="wrap steps-grid">
+      <div class="step-titles">
+        <p class="eyebrow"><i data-icon="headphones"></i>手动精听</p>
+        <h2 id="step-heading">先用耳朵，<br class="wide">再看原文。</h2>
+      </div>
+      <div class="step-stage">
+        <div class="step-device">
+          <div class="phone"><img id="step-shot" src="assets/screens/blind.png" alt="App 内先隐藏原文，只保留原声波形和播放操作" loading="lazy"></div>
+          <div class="magnifier" id="magnifier" aria-live="polite">
+            <div class="mag-content" data-zoom="0"><div class="waveform"></div><span>原文已隐藏</span></div>
+            <div class="mag-content" data-zoom="1" hidden><div class="keyword" lang="en">The meeting was <button id="word-target" aria-label="从 called 往后听">called off</button>.</div><button id="word-play"><i data-icon="play"></i><span>从 called 往后听</span></button></div>
+            <div class="mag-content" data-zoom="2" hidden><div class="phonetic" lang="en"><b>Would you</b> <span>mind if</span> I sat here <em>for a</em> minute?</div><div class="legends" role="group" aria-label="单独查看发音标记"><button aria-pressed="false">音变</button><button aria-pressed="false">连读</button><button aria-pressed="false">弱化</button></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="step-list" role="group" aria-label="切换精听步骤">
+        <button class="step" data-step="0" aria-pressed="true"><span>01</span><span><strong>先盲听</strong><small>先把原文藏起来，听听自己能抓住哪几个词。</small></span></button>
+        <button class="step" data-step="1" aria-pressed="false"><span>02</span><span><strong>找到没听清的词</strong><small>有逐词时间的句子，点一下，就从那个词往后听。</small></span></button>
+        <button class="step" data-step="2" aria-pressed="false"><span>03</span><span><strong>听听它们怎么连起来</strong><small>有标注的句子，还能看到连读、音变和弱化。</small></span></button>
+      </div>
+      <div class="step-action"><button class="link" id="again"><i data-icon="play"></i><span>再听一次原速</span></button><span>· 会议原声</span></div>
+    </div>
+  </section>
+
+  <section class="section modes" id="modes" hidden aria-labelledby="mode-heading">
+    <div class="wrap">
+      <div class="intro"><h2 id="mode-heading">这会儿，想怎么听？</h2></div>
+      <div class="toggle" role="group" aria-label="选择练习模式">
+        <button aria-pressed="true" data-mode="0"><i data-icon="cards"></i>卡片练习</button>
+        <button aria-pressed="false" data-mode="1"><i data-icon="playlist"></i>连续练习</button>
+      </div>
+      <div class="mode-panel" data-appear>
+        <div class="mode-copy" aria-live="polite">
+          <h3 id="mode-title">把一句听明白。</h3>
+          <p id="mode-desc">可以手动重听，也可以开启语音，跟读、提问。</p>
+          <button class="link" id="mode-link"><span>看逐句练习</span><i data-icon="arrow"></i></button>
+        </div>
+        <div class="mode-figure"><div class="phone"><img id="mode-shot" src="assets/screens/card.png" loading="lazy" alt="卡片练习的当前句与今日任务"></div></div>
+      </div>
+    </div>
+  </section>
+  </div>
+  <section class="section packs" id="packs" aria-labelledby="packs-heading">
+    <div class="wrap">
+      <div class="intro"><p class="eyebrow"><i data-icon="books"></i>听力包</p>
+        <h2 id="packs-heading">挑一段你想听懂的英语。</h2>
+        <p id="totals">先试听，再选适合你的语速。</p>
+      </div>
+      <div class="pack-grid" data-appear></div>
+      <div class="pack-links"><a class="primary" href="https://api.keeline.xyz/listenfree/decks">查看全部听力包<i data-icon="arrow"></i></a>
+        <a href="https://api.keeline.xyz/listenfree/decks/help" class="link">有自己的 Anki 听力包？看看怎么导入<i data-icon="chevron"></i></a></div>
+    </div>
+  </section>
+  <section class="section faq" id="help" aria-labelledby="faq-heading">
+    <div class="wrap">
+      <div class="intro"><h2 id="faq-heading">开始前，你可能想知道</h2></div>
+      <div class="faq-items">
+        <details class="disclosure"><summary>全语音控制怎么用？</summary><div><p>进入「卡片练习」，从右上角的练习选项开启语音控制。联网并允许麦克风后，可以直接让它重听、慢放、解释或切到下一句。<a href="#film" class="link">看语音演示</a></p></div></details>
+        <details class="disclosure" id="microphone"><summary>一定要开麦吗？</summary><div><p>不用。可以只听原声、调倍速、手动切句。想用声音控制时，再在卡片练习中开启。</p></div></details>
+        <details class="disclosure" id="materials"><summary>没有听力材料怎么办？</summary><div><p>去「发现」试听一个包，下载后就能在「听力包」里打开。<a class="link" href="#packs">先挑一包</a></p></div></details>
+        <details class="disclosure" id="repeat"><summary>为什么同一句又出现了？</summary><div><p>重听和求助会影响下一次复习。难句更早回来，熟悉的句子隔得更久。<a href="#review" class="link">看一个例子</a></p></div></details>
+        <details class="disclosure" id="pricing"><summary>需要付费吗？</summary><div><p>手动播放本地原声不消耗语音额度。在线语音的可用额度和已开放的方案，可以在 App 的「我的」里查看。</p></div></details>
+      </div>
+      <div class="faq-actions"><a class="link" href="./#faq">查看全部帮助<i data-icon="arrow"></i></a>
+        <a class="link" href="./#contact">联系支持<i data-icon="mail"></i></a></div>
+    </div>
+  </section>
+
+  <section class="outro section" id="get" aria-labelledby="get-heading">
+    <div class="wrap">
+      <div class="closing">
+        <h2 id="get-heading">戴上耳机，手机放进口袋。<br>一句一句往下听。</h2>
+        <div class="exit-actions"><button class="primary" data-open="install"><i data-icon="apple"></i><span data-device>在 iPhone 上参加公测</span></button><button class="link" data-open="examples">再听几句<i data-icon="arrow"></i></button></div>
+      </div>
+    </div>
+    <img class="evening" src="assets/return.png" alt="戴着耳机沿着岸边走远，继续听下一句" width="2060" height="763" loading="lazy">
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="story">以前只能问老师的<span>「再说一遍」</span><span>「慢一点」</span><span>「刚才那个词是什么意思」，</span><strong>现在，都可以直接说出来。</strong></p>
+    <button id="why" class="link open-story" data-open="pages"><i data-icon="books"></i>为什么做随声听<i data-icon="arrow"></i></button>
+    <div class="footer-grid">
+      <div class="identity"><a class="brand" href="#top"><img src="assets/app.png" width="36" height="36" loading="lazy" alt="">随声听</a><p>有些句子，多听一遍就不一样。</p></div>
+      <div><h3>练听力</h3><a href="#voice">全语音控制</a><a href="#listen">先听一句</a><a href="#inside">App 操作演示</a><a href="#packs">听力包</a><a href="https://api.keeline.xyz/listenfree/decks/help">导入自己的听力包</a></div>
+      <div><h3>获取与支持</h3><button data-open="install" data-device>iPhone 公测</button><a href="#help">常见问题</a><a href="./#contact">联系支持</a><a href="./?lang=en" lang="en">English support</a><a href="https://api.keeline.xyz/listenfree/decks/hidden">管理屏蔽</a></div>
+      <div><h3>说明</h3><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="#microphone">语音和麦克风</a><button data-open="account">账号与数据</button></div>
+    </div>
+    <div class="legal">© <span id="year">2026</span> 张海超 · 随声听 <a href="#top">回到顶部<i data-icon="up"></i></a></div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top"><h2 id="sheet-title"></h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+  <div id="sheet-body"></div>
+</dialog>
+<template id="install" data-title="在 iPhone 上试试随声听">
+  <div class="app-id"><img src="assets/app.png" alt="" width="64" height="64"><div><strong>随声听</strong><span>HandsFreeListen · iOS / iPadOS 17+</span></div></div>
+  <p>公测通过 Apple 的 TestFlight 安装。测试名额和可用版本以邀请页为准。</p>
+  <ol><li>用 iPhone 或 iPad 打开邀请，按提示安装 TestFlight。</li><li>回到邀请页，接受 HandsFreeListen 邀请并安装。</li><li>打开随声听，先体验语音教学，或去「发现」挑一包。</li></ol>
+  <div class="install-choices">
+    <a class="qr" href="https://testflight.apple.com/join/XAKvJk41"><img width="136" height="136" src="assets/testflight.png" alt="TestFlight 公测二维码"><span>用 iPhone 扫码</span></a>
+    <div><a class="primary" href="https://testflight.apple.com/join/XAKvJk41">打开 TestFlight 邀请<i data-icon="arrow"></i></a>
+    <button class="link" id="copy"><i data-icon="copy"></i>复制邀请链接</button><input aria-label="邀请链接" readonly hidden value="https://testflight.apple.com/join/XAKvJk41"></div>
+  </div>
+  <p class="subtle">打不开邀请？请复制链接到 Safari。名额已满时仍可在网页试听。</p>
+</template>
+<template id="examples" data-title="再练几句">
+  <p class="subtle">先听一遍，再看原文和解释。</p>
+  <div class="example-picks"><button data-extra="0" aria-pressed="true">末班车</button><button data-extra="1" aria-pressed="false">刚刚好</button><button data-extra="2" aria-pressed="false">靠窗的座位</button></div>
+  <div class="extra-screen" aria-live="polite"><strong id="extra-q"></strong><p lang="en" id="extra-en" hidden></p><p id="extra-zh" hidden></p></div>
+  <div class="sheet-actions"><button class="primary" id="extra-speak">播放朗读</button><button class="link" id="extra-text">显示原文</button><button class="link" id="extra-info">看解释</button></div>
+  <p id="extra-note" role="status"></p>
+  <a href="#packs" class="link">选听力包<i data-icon="arrow"></i></a>
+</template>
+<template id="schedule-info" data-title="为什么今天又听到了这句？">
+  <h3>听过几次，会影响下一次</h3><p>第一次听、主动从头重听、请求慢放、翻译或解释，各算一次。暂停后接着播、同一次讲解带出的回放不会多算。老卡还会参考以前的练习和间隔。</p>
+  <h3>今天剩下的，可以提前练</h3><p>到点的卡和今天额度内的新卡完成后，今天稍后到期的卡会按原顺序接着练。设备本地时间凌晨 4 点换日，下一天的任务不会提前出现。</p>
+  <h3>想先跳过怎么办？</h3><p>说「跳过」不评分，保留原到期时间，本场不再出现。说「下一句」则会提交这次练习。</p>
+</template>
+<template id="continuous-info" data-title="今天会听到哪些句子？">
+  <p>连续练习按包里的原顺序，把今天已学和额度内待学的新句各播一次。以前学过、今天到期的复习卡留在卡片练习。</p>
+  <ol><li>昨天学的旧句，今天该复习 → 留在卡片练习</li><li>今天刚学的新句 → 连听第 1 句</li><li>今天还能学的新句 → 连听第 2 句</li></ol>
+  <p>同一学习日会记住句子和播放位置。连听不打分，不占新卡额度。当天没有新卡时可返回听力包。</p>
+</template>
+<template id="commands" data-title="在 App 里，试着这样说">
+  <p>打开卡片练习，在右上角「练习选项」里开启语音控制。这里展示的是口令示例。</p>
+  <dl><dt>播放</dt><dd>播放当前句的原声</dd><dt>再听一遍</dt><dd>从头再听这一句</dd><dt>慢一点</dt><dd>放慢当前句，重新听</dd><dt>翻译</dt><dd>听这一句的中文意思</dd><dt>解释最后两个词</dt><dd>留在这一句，听句尾讲解</dd><dt>下一句</dt><dd>提交这次练习并切句</dd><dt>跳过</dt><dd>本次不评分，保留原排期</dd></dl>
+  <div class="chat"><p>我　没听懂。</p><p>随声听　重播原声后问「你哪里没听懂？」</p>
+  <button id="follow" class="link">看我怎么接着问</button>
+  <div hidden><p>我　最后两个词。</p><p>随声听　Called off，是取消的意思。会议取消了。</p></div>
+  <div hidden><p>我　为什么是 was？</p><p>讲解示例　这里说的是过去发生的事。会议是被取消的，所以说 was called off。</p></div></div>
+  <p class="subtle">实际回答会变化。想结束收音，请断开语音控制或退出练习。</p>
+</template>
+<template id="script" data-title="语音教学 · 文字版">
+  <h3>播放</h3><p><strong>学员　播放。</strong><br>原声　The meeting was called off.</p>
+  <h3>慢一点</h3><p>提示　如果没听清，就说「慢一点」。<br><strong>学员　慢一点。</strong><br>慢放　The meeting was called off.</p>
+  <h3>解释最后两个词</h3><p>提示　如果最后两个词没听清，就说「解释最后两个词」。<br><strong>学员　解释最后两个词。</strong><br>讲解　Called off，是取消的意思。会议取消了。<br>原速复听　The meeting was called off.</p>
+  <h3>下一句</h3><p>提示　听懂了就说「下一句」。<br><strong>学员　下一句。</strong><br>原声　So I went home early.</p>
+</template>
+<template id="account" data-title="账号与数据"><p>游客导入的听力包保存在本机。登录时可以选择「加入当前账号」或「仅留本机」。</p><p>换设备后请先核对两端账号，在原设备「我的 → 数据同步」查看状态。找回前请保留原设备的文件。</p><a class="link" href="./#faq">账号删除与其他问题<i data-icon="arrow"></i></a></template>
+<template id="pages" data-title="为什么做随声听">
+  <div class="story-intro">
+    <ol>
+      <li>
+        <h3>像背单词一样练听力</h3>
+        <p>随声听把整段英语拆成一个个小片段。<br>哪段没听懂，就反复听，逐个攻克。</p>
+      </li>
+      <li>
+        <h3>借鉴艾宾浩斯记忆法</h3>
+        <p>一遍就听懂的片段，隔久一点再复习。<br>听了很多遍才懂的，间隔就短一点。</p>
+      </li>
+      <li>
+        <h3>全程语音控制</h3>
+        <p>开口就能重听、慢放、换下一句，<br class="tight">完全解放双手和眼睛。<br>走路、开车、骑电动车时都能练听力。</p>
+      </li>
+    </ol>
+    <button class="link" id="read-full">阅读全文<i data-icon="arrow"></i></button>
+  </div>
+  <div class="read-pages" hidden>
+    <div class="read-content" tabindex="0" aria-label="文章正文">
+      <article data-source="assets/story-one.png">
+        <h3>一句英语到底要听几遍，才算听懂了？</h3>
+        <p>很多人练英语听力的时候，应该都有过这样的经历。</p>
+        <p>一段两分钟的英语对话，来来回回听了五六遍，前面几句话都快能背下来了，偏偏有那么几句，怎么听都听不清。</p>
+        <p>比如这句话。</p>
+        <p>I was going to call you, but <strong>something came up.</strong></p>
+        <p>前面都听懂了，但是 but 后面那几个词，听起来就像一个词。</p>
+        <p>打开字幕一看。</p>
+        <p>“这几个单词我明明都认识啊？”</p>
+        <p>然后关掉字幕，重新听一遍。</p>
+        <p>诶，这次居然听懂了。</p>
+        <p>但是这里有一个问题。</p>
+        <p><strong>你是真的听懂了，还是因为刚刚看过字幕，记住了这句话？</strong></p>
+      </article>
+      <article data-source="assets/story-two.png" hidden>
+        <h3>其实，每一句英语需要练习的次数都不一样</h3>
+        <p>假设一段英语对话里面有 30 句话。</p>
+        <p>其中有 20 句，你第一遍就能听懂。</p>
+        <p>有 7 句，需要多听两三遍。</p>
+        <p>还有 3 句，即使反复听了很多遍，还是需要看一下原文。</p>
+        <p>如果每次都从头开始播放整段对话，你会发现，自己花了大量时间在重复那些早就能听懂的句子。</p>
+        <p>所以我在做「随声听」这个 App 的时候，先把听力材料拆成了一个一个独立的小片段。</p>
+        <p><strong>每个片段都可以单独播放、反复听、放慢速度听。</strong></p>
+        <p>第一遍先盲听。</p>
+        <p>没听清就再听一遍。</p>
+        <p>还是没听清，就放慢一点，看看究竟是哪个地方没听出来。</p>
+        <p>弄明白以后，隐藏原文，恢复正常语速，再听一次。</p>
+        <p>差不多了，就可以先进入下一句。</p>
+        <p>但是，为什么这里要加一个“先”字？</p>
+      </article>
+      <article data-source="assets/story-three.png" hidden>
+        <h3>刚刚听懂的那句话，过一会儿还能听懂吗？</h3>
+        <p>你可以试一下。</p>
+        <p>找一句刚刚反复听了好几遍，最后终于听懂的英语。</p>
+        <p>先去练别的句子。</p>
+        <p>过十分钟，再回来听一下刚才那句。</p>
+        <p>你可能会发现，刚才明明已经听得很清楚了，现在又有几个词听不出来了。</p>
+        <p>所以，<strong>有些句子需要过一会儿再听，有些句子可以过几天再听。</strong></p>
+        <p>随声听会根据你练习每句话的情况，自动判断难度，安排下一次复习。</p>
+        <p>比如一条新句子，单看有效播放次数，首次复习会这样安排。</p>
+        <table>
+          <tr><th>听了几遍</th><th>自动评级</th><th>下次复习</th></tr>
+          <tr><td>2 遍</td><td>良好</td><td>10 分钟后</td></tr>
+          <tr><td>3 遍</td><td>困难</td><td>约 6 分钟后</td></tr>
+          <tr><td>4 遍及以上</td><td>重来</td><td>1 分钟后</td></tr>
+        </table>
+        <p>慢放、翻译、主动提问也会影响判断，后续的复习间隔会根据掌握情况继续调整。</p>
+        <p>你不用专门去记哪句话应该什么时候复习。</p>
+        <p><strong>越熟悉的句子，出现得越少。越容易忘的句子，出现得越频繁。</strong></p>
+      </article>
+      <article data-source="assets/story-four.png" hidden>
+        <h3>有时候，听不懂一句英语，连该查哪个单词都不知道</h3>
+        <p>还是刚才那句话。</p>
+        <p>I was going to call you, but <strong>something came up.</strong></p>
+        <p>你听的时候，脑子里可能会冒出很多问题。</p>
+        <p>“刚才最后那个音是不是 up？”</p>
+        <p>“前面那一串到底是几个单词？”</p>
+        <p>“这几个单词我都认识，连在一起是什么意思？”</p>
+        <p>“为什么我自己读出来，和他说的听起来完全不一样？”</p>
+        <p>然后你暂停播放，打开原文，复制单词，查翻译，再回来重新听。</p>
+        <p>有时候查完了，甚至忘了自己刚才听到哪里。</p>
+        <p>所以我给随声听加了一个功能。</p>
+        <p><strong>听到哪一句，就可以直接问 AI 哪一句。</strong></p>
+        <p>哪怕你只听出了一个大概的读音，也可以直接问。</p>
+        <p>比如，你可以问它。</p>
+        <p>“最后三个单词是什么意思？”</p>
+        <p>它会结合你正在听的这句话，告诉你 something came up 在这里表示临时有事。</p>
+        <p>整句话的意思就是，我本来打算给你打电话的，但是临时有点事。</p>
+        <p>如果还有没弄明白的地方，可以接着问。</p>
+      </article>
+      <article data-source="assets/story-five.png" hidden>
+        <h3>后来我发现，练听力的时候，其实可以一直把手机放在口袋里</h3>
+        <p>想象一下，你戴着耳机出去散步。</p>
+        <p>耳机里正在播放一句英语。</p>
+        <p>没听清。</p>
+        <p>你说，“再听一遍。”</p>
+        <p>还是有点快。</p>
+        <p>你说，“慢一点。”</p>
+        <p>有个地方没听懂。</p>
+        <p>你问，“最后三个单词是什么意思？”</p>
+        <p>听完解释，再听一遍原声。</p>
+        <p>听懂了。</p>
+        <p>你说，“下一句。”</p>
+        <p>走了一会儿，刚才那句没太听懂的英语，又出现在了耳机里。</p>
+        <p>I was going to call you, but something came up.</p>
+        <p>这一次，你没有看字幕，也没有放慢速度。</p>
+        <p>听到 something came up 的时候，就知道他临时有事了。</p>
+        <p><strong>这才是我最想在练听力的过程中看到的变化。</strong></p>
+        <p>以前练听力的时候，那些在心里说了无数遍的“再听一次”“慢一点”“刚才那个词是什么意思”。</p>
+        <p>现在，都可以直接说出来。</p>
+        <p>这就是我做「随声听」的初衷。</p>
+        <p><strong>戴上耳机，手机放进口袋，一句一句往下听。</strong></p>
+      </article>
+      <img id="source-page" hidden alt="">
+    </div>
+    <nav class="reader-nav" aria-label="阅读翻页">
+      <button id="back-page"><i data-icon="chevron"></i><span>返回</span></button>
+      <span aria-live="polite" id="page-number"></span>
+      <button id="original-page" aria-pressed="false">看原图</button>
+      <button id="next-page">下一页<i data-icon="chevron"></i></button>
+    </nav>
+  </div>
+</template>
+</body>
+</html>
