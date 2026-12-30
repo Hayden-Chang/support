@@ -28,7 +28,7 @@ test("HandsFreeListen explains the free, subscription, pack and account rules", 
   for (const text of ["麦克风", "DeviceCheck", "未登录", "删除账号", "90 days"]) assert.ok(privacy.includes(text));
 });
 
-test("App Store privacy notice covers live voice processing and leaves audio out of diagnostics in both languages", () => {
+test("App Store privacy notice covers live voice processing and troubleshooting in both languages", () => {
   const privacy = page("privacy");
   const terms = page("terms");
   const body = id => privacy.match(new RegExp('<section id="s' + id + '">([\\s\\S]*?)</section>'))[1];
@@ -41,8 +41,11 @@ test("App Store privacy notice covers live voice processing and leaves audio out
   assert.match(body(4), /does not store your voice or any audio generated during practice/);
   assert.match(body(4), /断开语音控制/);
   assert.match(body(4), /stop microphone input/);
-  assert.match(body(6), /诊断记录不包含音频/);
-  assert.match(body(6), /Diagnostics contain no audio/);
+  const diagnostics = [...body(6).matchAll(/<p lang="([^"]+)">([^<]*)<\/p>/g)];
+  assert.deepEqual(diagnostics.map(([, lang, text]) => [lang, text]), [
+    ["zh-Hans", "为排查连接、播放故障，我们会记录请求编号、操作时间、响应耗时、音频设备类型和错误信息。"],
+    ["en", "To troubleshoot connection and playback issues, we log request IDs, timestamps, response times, audio device types and errors."]
+  ]);
   assert.doesNotMatch(privacy + terms, /回放|调试|practice replay|recording in the background|background recording|no default automatic deletion/i);
   assert.doesNotMatch(privacy, /\breplay\b/i);
 });
